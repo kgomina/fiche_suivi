@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Formulaire Personnel</h2>
+    <input id="nom" placeholder="Nom" /><input
+      id="prenoms"
+      placeholder="Prénoms"
+    />
+    <input id="poste" placeholder="Poste" /><input
+      id="service"
+      placeholder="Service"
+    />
+    <input id="date" type="date" />
+    <textarea id="dip" placeholder="Diplômes (séparés par virgule)"></textarea>
+    <button onclick="save()">Enregistrer</button>
+    <script>
+      function save(){
+      const
+      body={nom:nom.value,prenoms:prenoms.value,poste:poste.value,service:service.value,date_affecta
+      fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/
+      json'},body:JSON.stringify(body)})
+      .then(r=>r.json()).then(()=>alert('Enregistré'));
+      }
+    </script>
+  </body>
+</html>

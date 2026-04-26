@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+  <body>
+    <h2>Admin</h2>
+    <input id="code" placeholder="Code" /><button onclick="login()">
+      Connexion
+    </button>
+    <div id="zone"></div>
+    <script>
+      function login(){fetch('/api/login',{method:'POST',headers:{'Content-
+      Type':'application/
+      json'},body:JSON.stringify({code:code.value})}).then(r=>r.json()).then(d=>{if(d.ok)load();
+      else alert('Code incorrect');});}
+      function load(){fetch('/api/
+      records').then(r=>r.json()).then(rows=>{zone.innerHTML=rows.map(r=>`<div><b>$
+      3
+      {r.nom}</b> ${r.prenoms} - ${r.poste} <button onclick="del($
+      {r.id})">Supprimer</button></div>`).join('');});}
+      function del(id){fetch('/api/delete/'+id,
+      {method:'DELETE'}).then(()=>load());}
+    </script>
+  </body>
+</html>
